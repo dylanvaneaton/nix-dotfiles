@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   boot = {
@@ -40,8 +40,10 @@
     };
   };
 
+  services.xserver.videoDrivers = [ "nvidia" ];
   networking.hostName = "rogtop";
   system.stateVersion = "26.05";
+  home-manager.users.dylan.home.stateVersion = "26.05";
 
 
 }

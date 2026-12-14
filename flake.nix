@@ -21,18 +21,35 @@
       };
 
 
-      nixosConfigurations.rogtop = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          {
-            nixpkgs.overlays = [ manualpkgs.overlays.default ];
+      nixosConfigurations = {
+        rogtop = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            {
+              nixpkgs.overlays = [ manualpkgs.overlays.default ];
 
-            # Make `unfree#...` in the CLI resolve to this flake
-            nix.registry.unfree.flake = self;
-          }
-          ./configuration.nix
-        ];
+              # Make `unfree#...` in the CLI resolve to this flake
+              nix.registry.unfree.flake = self;
+            }
+            ./configuration.nix
+            ./rogtop.nix
+          ];
+        };
+        thinkpad = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            {
+              nixpkgs.overlays = [ manualpkgs.overlays.default ];
+
+              # Make `unfree#...` in the CLI resolve to this flake
+              nix.registry.unfree.flake = self;
+            }
+            ./configuration.nix
+            ./thinkpad.nix
+          ];
+        };
       };
     };
 }

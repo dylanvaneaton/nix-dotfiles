@@ -5,7 +5,6 @@
     ./hardware-configuration.nix
     ./system-packages.nix
     ./home-manager.nix
-    ./rogtop.nix
   ];
 
   nix.settings.experimental-features = [
