@@ -26,7 +26,7 @@
               nix.registry.unfree.flake = self;
             }
             ./configuration.nix
-            ./rogtop.nix
+            ./machines/rogtop
           ];
         };
         thinkpad = nixpkgs.lib.nixosSystem {
@@ -38,7 +38,7 @@
               nix.registry.unfree.flake = self;
             }
             ./configuration.nix
-            ./thinkpad.nix
+            ./machines/thinkpad
           ];
         };
       };
