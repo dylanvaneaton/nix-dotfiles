@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
     ./system-packages.nix
     ./home-manager.nix
   ];
