@@ -1,8 +1,11 @@
+{ pkgs, ...}:
+
 {
   imports = [
     ./hardware-configuration.nix
     ./system-packages.nix
     ./home-manager.nix
+    ./rogtop.nix
   ];
 
   nix.settings.experimental-features = [
@@ -10,14 +13,18 @@
     "flakes"
   ];
 
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
-  };
+
 
   networking = {
-    hostName = "rogtop";
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+    };
+
+    firewall = {
+      enable = true;
+      checkReversePath = "loose";
+    };
+
   };
 
   time.timeZone = "America/New_York";
@@ -38,7 +45,9 @@
   };
 
   services = {
-    xserver.enable = true;
+    xserver = {
+      enable = true;
+    };
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
     xserver.xkb = {
@@ -53,7 +62,9 @@
       alsa.support32Bit = true;
       pulse.enable = true;
     };
+    asusd.enable = true;
   };
+
 
   security = {
     rtkit.enable = true;
@@ -80,5 +91,5 @@
     "@wheel"
   ];
 
-  system.stateVersion = "26.05";
+
 }

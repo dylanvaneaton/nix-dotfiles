@@ -6,6 +6,9 @@
   environment.systemPackages = with pkgs; [
     wget
     openssl
+    asusctl
+    wireguard-tools
+    icu
   ];
 
   programs.firefox.enable = true;
