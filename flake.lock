@@ -20,23 +20,6 @@
         "type": "github"
       }
     },
-    "manualpkgs": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792372421,
-        "narHash": "sha256-ySHFzINNeuNElrts3ANmCKoyKISGRWhQSfoOoW2Mka0=",
-        "path": "/home/dylan/manualnixpkgs",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/dylan/manualnixpkgs",
-        "type": "path"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -56,7 +39,6 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "manualpkgs": "manualpkgs",
         "nixpkgs": "nixpkgs"
       }
     }

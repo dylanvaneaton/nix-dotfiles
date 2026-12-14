@@ -61,7 +61,6 @@
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-    asusd.enable = true;
   };
 
 
