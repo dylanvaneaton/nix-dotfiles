@@ -35,7 +35,7 @@
         freerdp
         dolphin-emu
         _7zz
-        
+        prismlauncher
       ];
 
       programs.bash = {
